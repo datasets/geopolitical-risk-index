@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "data_gpr_export.dta",
+      "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.dta",
+      "bytes": 765981,
+      "sha256": "8e453e0b16f5ec139171eff524cc4408ef4cd5adf80c68ce3e16188ee0cc34ec"
+    }
+  ]
+}

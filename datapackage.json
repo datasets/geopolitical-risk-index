@@ -1,0 +1,721 @@
+{
+  "name": "geopolitical-risk-index",
+  "title": "Geopolitical Risk Index by Month",
+  "description": "How much newspapers write about war, terrorism and the threat of them, every month since 1900 and for 44 countries. In March 2026 it was one article in ten, the most since the Iraq War began in 2003.",
+  "keywords": [
+    "geopolitical risk index",
+    "GPR index",
+    "geopolitical risk",
+    "Caldara Iacoviello",
+    "war news",
+    "terrorism",
+    "newspaper index",
+    "country risk",
+    "economic uncertainty"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dario Caldara and Matteo Iacoviello, Geopolitical Risk (GPR) Index",
+      "path": "https://www.matteoiacoviello.com/gpr.htm"
+    },
+    {
+      "title": "Caldara and Iacoviello (2022), Measuring Geopolitical Risk, American Economic Review 112(4), 1194-1225",
+      "path": "https://www.matteoiacoviello.com/gpr_files/GPR_PAPER.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 80,
+    "gate": {
+      "minRows": 10,
+      "resources": {
+        "data/historical.csv": {
+          "minRows": 1523,
+          "key": "month",
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        },
+        "data/recent.csv": {
+          "minRows": 503,
+          "key": "month",
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        },
+        "data/countries.csv": {
+          "minRows": 67012,
+          "key": [
+            "month",
+            "country_code"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        },
+        "data/highest_months.csv": {
+          "minRows": 10,
+          "key": "rank"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/historical.csv",
+      "name": "historical",
+      "title": "The index by month since 1900, from three US newspapers",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "The Geopolitical Risk Index: the share of articles that discuss war, terrorism or the threat of them, scaled so that 1900 to 2019 averages 100."
+          },
+          {
+            "name": "threats",
+            "type": "number",
+            "description": "Index of articles about threats and military build-ups only, scaled so that 1900 to 2019 averages 100."
+          },
+          {
+            "name": "acts",
+            "type": "number",
+            "description": "Index of articles about wars starting or escalating and terrorist attacks only, scaled so that 1900 to 2019 averages 100."
+          },
+          {
+            "name": "share_of_articles",
+            "type": "number",
+            "description": "Articles that count towards the index, as a percentage of all articles in the three newspapers."
+          },
+          {
+            "name": "articles",
+            "type": "integer",
+            "description": "Number of articles of all kinds searched that month in the three newspapers."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    },
+    {
+      "path": "data/recent.csv",
+      "name": "recent",
+      "title": "The index by month since 1985, from ten newspapers",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "The Geopolitical Risk Index: the share of articles that discuss war, terrorism or the threat of them, scaled so that 1985 to 2019 averages 100."
+          },
+          {
+            "name": "threats",
+            "type": "number",
+            "description": "Index of articles about threats and military build-ups only, scaled so that 1985 to 2019 averages 100."
+          },
+          {
+            "name": "acts",
+            "type": "number",
+            "description": "Index of articles about wars starting or escalating and terrorist attacks only, scaled so that 1985 to 2019 averages 100."
+          },
+          {
+            "name": "share_of_articles",
+            "type": "number",
+            "description": "Articles that count towards the index, as a percentage of all articles in the ten newspapers."
+          },
+          {
+            "name": "articles",
+            "type": "integer",
+            "description": "Number of articles of all kinds searched that month in the ten newspapers."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    },
+    {
+      "path": "data/highest_months.csv",
+      "name": "highest_months",
+      "title": "The ten highest months since 1985",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "1 is the highest month of the recent index.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "The recent index, scaled so that 1985 to 2019 averages 100."
+          },
+          {
+            "name": "share_of_articles",
+            "type": "number",
+            "description": "Articles that count towards the index, as a percentage of all articles in the ten newspapers."
+          },
+          {
+            "name": "in_the_news",
+            "type": "string",
+            "description": "A label added by DataHub for what was in the news. Blank where none has been added."
+          }
+        ],
+        "primaryKey": [
+          "rank"
+        ]
+      }
+    },
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Share of articles about war and threats that mention each of 44 countries, by month",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as named by the authors."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Three-letter ISO code.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "share_recent",
+            "type": "number",
+            "description": "Articles that count towards the index and mention the country or its main city, as a percentage of all articles in the ten newspapers. Blank before 1985."
+          },
+          {
+            "name": "share_historical",
+            "type": "number",
+            "description": "The same, for the three US newspapers. 0 means no such article was found."
+          }
+        ],
+        "primaryKey": [
+          "month",
+          "country_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "since-1900",
+      "title": "War talk in US newspapers peaked in September 1939, at nearly twice the level of March 2026",
+      "description": "The index follows the share of articles about war, terrorism or the threat of them in three US newspapers. It averages 100 over 1900–2019. September 1939 reached 484 and March 2026 reached 252. Since the end of the Second World War, only September and October 2001 have been higher than March 2026.",
+      "resources": [
+        "historical"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum['index'])",
+            "as": "v"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%B %Y')",
+            "as": "when"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 7,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Index of articles about war and threats (1900–2019 average = 100)",
+            "scale": {
+              "domain": [
+                0,
+                560
+              ],
+              "nice": false
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeWidth": 1.1
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "when",
+                  "type": "nominal",
+                  "title": "Month"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Index",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '1914-08'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "dx": 0,
+                  "dy": -24,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "First World War",
+                      "begins, Aug 1914"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '1939-09'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "dx": 0,
+                  "dy": -24,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "Second World War",
+                      "begins, Sep 1939"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '1950-07'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 2,
+                  "dy": -28,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "Korean War",
+                      "begins, Jul 1950"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '1962-10'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 8,
+                  "dy": -4,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "Cuban missile",
+                      "crisis, Oct 1962"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '2001-09'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -9,
+                  "dy": -6,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "9/11 attacks,",
+                      "Sep 2001"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcFormat(datum.d, '%Y-%m') === '2026-03'"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 42,
+                  "opacity": 1,
+                  "color": "#2563eb"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -7,
+                  "dy": -10,
+                  "fontSize": 12,
+                  "lineHeight": 14,
+                  "color": "#2563eb"
+                },
+                "encoding": {
+                  "text": {
+                    "value": [
+                      "Mar 2026"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "highest-months",
+      "title": "One in ten newspaper articles in March 2026 was about war, terrorism or the threat of them",
+      "description": "The ten highest months since 1985 in ten US, British and Canadian newspapers, with what was in the news. March 2026 ranks sixth, and no month since March 2003 has been higher. The peak was October 2001, at 15%. The dashed line is the average for 1985–2019, 3%.",
+      "resources": [
+        "highest_months"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.share_of_articles)",
+            "as": "v"
+          },
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%b %Y')",
+            "as": "when"
+          },
+          {
+            "calculate": "format(datum.v, '.0f') + '%  ' + (datum.in_the_news || '')",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "when",
+                "type": "nominal",
+                "title": null,
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "labelFontSize": 13,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Share of articles about war, terrorism or the threat of them, %",
+                "scale": {
+                  "domain": [
+                    0,
+                    20
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15
+                  ],
+                  "grid": true
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "utcyear(datum.d) === 2026",
+                  "value": "#2563eb"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "when",
+                  "type": "nominal",
+                  "title": "Month"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Share of articles, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "index",
+                  "type": "quantitative",
+                  "title": "Index",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "when",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "a": 3
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "a",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
