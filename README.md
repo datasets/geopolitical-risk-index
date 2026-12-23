@@ -1,4 +1,4 @@
-In March 2026, one in ten articles in ten big newspapers was about war, terrorism or the threat of them. That was the most since the Iraq War began in March 2003, at over three times the usual share. The Geopolitical Risk Index has counted such articles for every month since 1900. This dataset has the index, its split into threats and acts, and figures for 44 countries.
+In March 2026, one in ten articles in ten big newspapers was about war, terrorism or the threat of them. That was the most since the Iraq War began in March 2003, at over three times the usual share. The Geopolitical Risk Index counts such articles, and a version from three US newspapers goes back to 1900. This dataset has both, their split into threats and acts, and figures for 44 countries.
 
 Updated monthly from the website of its authors, Dario Caldara and Matteo Iacoviello. The latest month is November 2026.
 
@@ -20,7 +20,7 @@ An index of 100 is the average up to 2019: about 3% of articles in the recent in
 
 ## Caveats
 
-- **Don't compare a value in one index with a value in the other.** They use different newspapers and different averages. They can also disagree: March 2026 is the highest since March 2003 in one and since October 2001 in the other.
+- **Don't compare a value in one index with a value in the other.** They use different sets of newspapers and different averages. Both leave out very short items when they count articles. They can also disagree: March 2026 is the highest since March 2003 in one and since October 2001 in the other.
 - **It measures what newspapers write about, not how dangerous the world is.** Articles are found by word searches. Six of the ten papers are American, three British and one Canadian. The authors say the country figures "capture the U.S. perspective".
 - **The newest month of the recent index is likely to rise.** Some newspapers reach the database late. Every month from March to October 2026 has been raised since it first came out: March from 297 to 330, July from 153 to 169. The historical index hardly changes.
 - **Not all ten papers go back to 1985.** USA Today joins in 1987, The Daily Telegraph in 1991, The Guardian in 1992 and the Financial Times in 1996.

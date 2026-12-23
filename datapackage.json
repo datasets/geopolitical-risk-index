@@ -1,7 +1,7 @@
 {
   "name": "geopolitical-risk-index",
   "title": "Geopolitical Risk Index by Month",
-  "description": "How much newspapers write about war, terrorism and the threat of them, every month since 1900 and for 44 countries. In March 2026 it was one article in ten, the most since the Iraq War began in 2003.",
+  "description": "How much newspapers write about war, terrorism and the threat of them, every month since 1900 and for 44 countries. In March 2026 it was one article in ten in ten big newspapers, the most since the Iraq War began in 2003.",
   "keywords": [
     "geopolitical risk index",
     "GPR index",
@@ -108,7 +108,7 @@
           {
             "name": "articles",
             "type": "integer",
-            "description": "Number of articles of all kinds searched that month in the three newspapers."
+            "description": "Number of articles counted that month in the three newspapers, leaving out very short items."
           }
         ],
         "primaryKey": [
@@ -156,7 +156,7 @@
           {
             "name": "articles",
             "type": "integer",
-            "description": "Number of articles of all kinds searched that month in the ten newspapers."
+            "description": "Number of articles counted that month in the ten newspapers, leaving out very short items."
           }
         ],
         "primaryKey": [
@@ -441,7 +441,7 @@
                   "text": {
                     "value": [
                       "Korean War",
-                      "begins, Jul 1950"
+                      "Jul 1950"
                     ]
                   }
                 }
